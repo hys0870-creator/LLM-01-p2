@@ -42,9 +42,9 @@
 
 브랜드가 유통 채널(무신사)에 팝업 입점을 제안하는 B2B 제안서. 공식몰 리뷰로 고객 근거를 만들고, 기획 에이전트가 쓰고, 무신사 MD 역할 에이전트가 바이어 입장에서 검토하는 흐름으로 19번 고쳤습니다.
 
-| 분석한 리뷰 | 버전 | 반영한 MD 피드백 |
-|:--|:--|:--|
-| **600건** | **v1 → v19** | **8건** |
+| 분석한 리뷰 | MD 에이전트 검토 |
+|:--|:--|
+| **600건** | **피드백 8건 반영** |
 
 [![VIEW v19](https://img.shields.io/badge/VIEW-v19%20%EC%B5%9C%EC%A2%85%EB%B3%B8-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/02_borntowin-musinsa-proposal/proposal_v19_final.html)
 [![VIEW v14](https://img.shields.io/badge/VIEW-v14-555555?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/02_borntowin-musinsa-proposal/proposal_v14.html)

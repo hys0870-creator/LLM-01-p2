@@ -1,34 +1,28 @@
-<img src="assets/header.svg" alt="YUN HYUN SU · Portfolio 2026" width="100%">
+<img src="assets/header.svg" alt="YOON HYOUN SU · Sales Portfolio 2026" width="100%">
 
 <br>
 
-**윤현수** · CJ올리브네트웍스 LLM Academy 대전 1기
+**윤현수** · B2B 영업관리·영업기획 지원 · CJ올리브네트웍스 LLM Academy 대전 1기
 
-영업·마케팅·기획 업무를 Claude 에이전트 팀으로 자동화해 본 결과물을 모았습니다.
+고객사를 분석하고, 제안서를 쓰고, 바이어의 눈으로 다시 검토하는 영업 업무를 Claude 에이전트 팀으로 자동화해 본 결과물입니다.
 버튼을 누르면 결과물이 바로 열립니다.
 
 <br>
 
-`01` &nbsp;—&nbsp; **PORTFOLIO / MARKETING**
-
-### 라라스윗 마케팅 인턴 포트폴리오
-
-저당 간식 고객 후기와 광고를 AI와 함께 분석해, 근거 있는 마케팅 제안으로 묶은 지원 포트폴리오.
-
-| 분석한 후기 | 분석한 광고 | 작성일 |
-|:--|:--|:--|
-| **8,498개** | **30개** | **2026.11.09** |
-
-[![VIEW](https://img.shields.io/badge/VIEW-%E2%86%92-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/01_portfolio/lalasweet_portfolio.html)
-[![FOLDER](https://img.shields.io/badge/FOLDER-01__portfolio-555555?style=for-the-badge)](01_portfolio)
+| 영업 업무 | 이 저장소에서 해 본 것 |
+|:--|:--|
+| **고객·시장 분석** | 공식몰 리뷰 600건을 AI로 분류해 제안 근거로 정리 |
+| **제안서 작성** | 브랜드 → 유통 채널(무신사) 입점·팝업 제안서 2건 |
+| **바이어 관점 검토** | MD 역할 에이전트의 피드백을 반영해 v1 → v19까지 수정 |
+| **반복 업무 자동화** | 리서치 → 작성 → 검토를 나눠 맡는 에이전트 팀 설계 |
 
 <br>
 
-`02` &nbsp;—&nbsp; **PROPOSAL / AI REVIEW**
+`01` &nbsp;—&nbsp; **B2B PROPOSAL / CHANNEL SALES**
 
 ### 본투윈 × 무신사 성수 팝업 제안서
 
-공식몰 리뷰를 분석하고, 기획팀 에이전트가 기획안을 쓰고, 무신사 MD 역할 에이전트가 검토하는 흐름으로 19번 고친 입점 제안서.
+브랜드가 유통 채널(무신사)에 팝업 입점을 제안하는 B2B 제안서. 공식몰 리뷰로 고객 근거를 만들고, 기획 에이전트가 쓰고, 무신사 MD 역할 에이전트가 바이어 입장에서 검토하는 흐름으로 19번 고쳤습니다.
 
 | 분석한 리뷰 | 버전 | 반영한 MD 피드백 |
 |:--|:--|:--|
@@ -40,22 +34,37 @@
 
 <br>
 
-`03` &nbsp;—&nbsp; **PROPOSAL / BEAUTY**
+`02` &nbsp;—&nbsp; **B2B PROPOSAL / BEAUTY**
 
 ### 제로이드 × 무신사 뷰티 입점 제안서
 
-MD 역할 리뷰어 에이전트로 검토·보완하는 방식을 처음 적용한 제안서.
+뷰티 브랜드의 무신사 뷰티 입점 제안서. MD 역할 리뷰어 에이전트로 바이어의 반론을 먼저 받아 보고 보완하는 방식을 처음 적용했습니다.
 
 [![VIEW v2](https://img.shields.io/badge/VIEW-v2-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/03_zeroid-musinsa-proposal/proposal_v2.html)
 [![VIEW v1](https://img.shields.io/badge/VIEW-v1-555555?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/03_zeroid-musinsa-proposal/proposal_v1.html)
 
 <br>
 
-`04` &nbsp;—&nbsp; **CONTENT / AI AGENT**
+`03` &nbsp;—&nbsp; **AUTOMATION / AI AGENT TEAM**
+
+### 콘텐츠 에이전트 팀 — 업무 자동화 조직 설계
+
+디렉터 1명과 6개 팀 15명의 에이전트가 공개 자료로 리서치 → 기획 → 시범 제작까지 진행한 기록을 재생하는 소개 페이지. 사람은 두 번만 결재하고, 확인하지 못한 것은 `[확인 필요]`로 남깁니다. 영업 조직의 고객사 리서치·제안 준비에도 같은 구조를 쓸 수 있습니다.
+
+| 에이전트 | 운영 단계 | 시범 제작 | 확인 필요 |
+|:--|:--|:--|:--|
+| **15명 · 6팀** | **9단계 · 결재 2회** | **3건** | **7건** |
+
+[![VIEW](https://img.shields.io/badge/VIEW-%E2%86%92-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/06_ai-content-agent-team/index.html)
+[![FOLDER](https://img.shields.io/badge/FOLDER-06__ai--content--agent--team-555555?style=for-the-badge)](06_ai-content-agent-team)
+
+<br>
+
+`04` &nbsp;—&nbsp; **AUTOMATION / CONTENT**
 
 ### 네이버 블로그 에이전트 팀
 
-리서처 → 작가 → 이미지 제작 → 조립, 에이전트 4명이 메모 한 장으로 블로그 글 한 편을 완성합니다.
+리서처 → 작가 → 이미지 제작 → 조립, 에이전트 4명이 메모 한 장으로 블로그 글 한 편을 완성합니다. 고객사 소개·제품 소개 자료를 빠르게 만드는 데 응용할 수 있는 파이프라인입니다.
 
 | 에이전트 | 테스트 글 |
 |:--|:--|
@@ -81,21 +90,6 @@ MD 역할 리뷰어 에이전트로 검토·보완하는 방식을 처음 적용
 
 <br>
 
-`06` &nbsp;—&nbsp; **ORGANIZATION / AI AGENT TEAM**
-
-### 라라스윗 콘텐츠 에이전트 팀
-
-디렉터 1명과 6개 팀 15명의 에이전트가 라라스윗 공개 자료로 리서치 → 기획 → 시범 제작까지 실제로 진행한 기록을 재생하는 소개 페이지. 사람은 두 번 결재하고, 확인하지 못한 것은 `[확인 필요]`로 남깁니다.
-
-| 에이전트 | 운영 단계 | 시범 제작 | 확인 필요 |
-|:--|:--|:--|:--|
-| **15명 · 6팀** | **9단계 · 결재 2회** | **3건** | **7건** |
-
-[![VIEW](https://img.shields.io/badge/VIEW-%E2%86%92-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/06_ai-content-agent-team/index.html)
-[![FOLDER](https://img.shields.io/badge/FOLDER-06__ai--content--agent--team-555555?style=for-the-badge)](06_ai-content-agent-team)
-
-<br>
-
 ---
 
 <details>
@@ -105,12 +99,11 @@ MD 역할 리뷰어 에이전트로 검토·보완하는 방식을 처음 적용
 
 | 폴더 | 내용 |
 |---|---|
-| `01_portfolio/` | 라라스윗 마케팅 인턴 포트폴리오 (HTML) |
 | `02_borntowin-musinsa-proposal/` | 본투윈 × 무신사 제안서 v19(최종)·v14, 20초 모션 영상 |
 | `03_zeroid-musinsa-proposal/` | 제로이드 × 무신사 뷰티 입점 제안서 v1·v2 |
 | `04_blog-agent-team/` | 블로그 에이전트 팀 설정(에이전트·가이드·스크립트)과 테스트 글 3편 |
 | `05_reels/` | 릴스 EP01·EP02 초안 영상, 커버, 제작시트, 채널 세팅안 |
-| `06_ai-content-agent-team/` | 라라스윗 콘텐츠 에이전트 팀 소개 페이지 — 실행 기록 재생 (HTML) |
+| `06_ai-content-agent-team/` | 콘텐츠 에이전트 팀 소개 페이지 — 실행 기록 재생 (HTML) |
 | `assets/` | README 배너 |
 
 </details>

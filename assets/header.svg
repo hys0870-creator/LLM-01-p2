@@ -10,10 +10,10 @@
   <text x="60" y="62" class="k">SELECTED WORK</text>
   <text x="1140" y="62" class="k" text-anchor="end">PORTFOLIO / 2026</text>
   <text x="56" y="152" class="n">YOON HYOUN SU</text>
-  <text x="60" y="200" class="t">고객의 목소리와 숫자로 설득하는 마케터</text>
+  <text x="60" y="200" class="t">고객사의 문제를 데이터로 풀어 제안하는 B2B 영업</text>
   <line x1="60" y1="240" x2="1140" y2="240" stroke="#3a3a3a" stroke-width="1"/>
-  <text x="60" y="285" class="g">PROPOSAL</text>
-  <text x="330" y="285" class="g">CONTENT MARKETING</text>
+  <text x="60" y="285" class="g">B2B PROPOSAL</text>
+  <text x="330" y="285" class="g">SALES AUTOMATION</text>
   <text x="680" y="285" class="g">AI AGENT</text>
   <circle cx="1132" cy="280" r="7" fill="#d4ff3f"/>
 </svg>

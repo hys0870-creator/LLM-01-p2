@@ -70,9 +70,9 @@
 |:--|:--|
 | **4명** | **3편** |
 
-[![라라스윗 저당간식](https://img.shields.io/badge/POST-%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97%20%EC%A0%80%EB%8B%B9%EA%B0%84%EC%8B%9D-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/04_blog-agent-team/posts/lalasweet-low-sugar/final.html)
-[![유니클로 3D니트](https://img.shields.io/badge/POST-%EC%9C%A0%EB%8B%88%ED%81%B4%EB%A1%9C%203D%EB%8B%88%ED%8A%B8-555555?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html)
+[![유니클로 3D니트](https://img.shields.io/badge/POST-%EC%9C%A0%EB%8B%88%ED%81%B4%EB%A1%9C%203D%EB%8B%88%ED%8A%B8-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html)
 [![블랙프라이데이 일정](https://img.shields.io/badge/POST-%EB%B8%94%EB%9E%99%ED%94%84%EB%9D%BC%EC%9D%B4%EB%8D%B0%EC%9D%B4%20%EC%9D%BC%EC%A0%95-555555?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/04_blog-agent-team/posts/black-friday-schedule/final.html)
+[![라라스윗 저당간식](https://img.shields.io/badge/POST-%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97%20%EC%A0%80%EB%8B%B9%EA%B0%84%EC%8B%9D-555555?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/04_blog-agent-team/posts/lalasweet-low-sugar/final.html)
 [![사용법](https://img.shields.io/badge/GUIDE-%EC%82%AC%EC%9A%A9%EB%B2%95-555555?style=for-the-badge)](04_blog-agent-team/사용법.md)
 
 <br>

@@ -69,9 +69,9 @@
 
 디렉터 1명과 6개 팀 15명의 에이전트가 공개 자료로 리서치 → 기획 → 시범 제작까지 진행한 기록을 재생하는 소개 페이지. 사람은 두 번만 결재하고, 확인하지 못한 것은 `[확인 필요]`로 남깁니다. 영업 조직의 고객사 리서치·제안 준비에도 같은 구조를 쓸 수 있습니다.
 
-| 에이전트 | 운영 단계 | 시범 제작 | 확인 필요 |
-|:--|:--|:--|:--|
-| **15명 · 6팀** | **9단계 · 결재 2회** | **3건** | **7건** |
+| 에이전트 | 운영 단계 | 시범 제작 |
+|:--|:--|:--|
+| **15명 · 6팀** | **9단계 · 결재 2회** | **3건** |
 
 [![VIEW](https://img.shields.io/badge/VIEW-%E2%86%92-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/06_ai-content-agent-team/index.html)
 [![FOLDER](https://img.shields.io/badge/FOLDER-06__ai--content--agent--team-555555?style=for-the-badge)](06_ai-content-agent-team)

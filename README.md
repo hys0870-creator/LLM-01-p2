@@ -9,7 +9,7 @@
 > - 제안서 속 담당자 이름·연락처는 실습용으로 넣은 것이며 실제 연락처가 아닙니다.
 > - 매출·주문 비중·목표 같은 **수치는 실습용 가상 수치**입니다. 실제 회사 데이터가 아닙니다.
 > - 상품·모델 사진의 저작권은 각 브랜드에 있습니다.
-> - `07_b2b-sales-agent`의 거래처·품목·메일·미팅·금액은 모두 **가상 실습 데이터**이며 실제 회사와 관계가 없습니다.
+> - `07_work-automation-agent`의 거래처·품목·메일·미팅·금액은 모두 **가상 실습 데이터**이며 실제 회사와 관계가 없습니다.
 > - `VIEW` 버튼은 raw.githack.com을 거쳐 HTML을 화면으로 보여 줍니다. 열리지 않으면 파일을 내려받아 크롬에서 열어 주세요.
 
 
@@ -32,18 +32,18 @@
 
 `01` &nbsp;—&nbsp; **SALES OPERATIONS / AI AGENT APP**
 
-### B2B영업 자동화 에이전트
+### 반복 업무 자동화 에이전트
 
-산업 부품 B2B 영업 담당자의 하루 — 메일 확인, 미팅 정리, 할 일, 딜 관리, 보고서 — 를 Claude가 정리해 주는 업무 앱. 현업 영업 담당자 피드백으로 "서류 만들기"는 빼고 "읽고 정리하는 시간 줄이기"에 집중했습니다. 거래처별 기본 할인과 품목·시리즈별 예외 할인으로 단가를 자동 계산합니다.
+산업 부품 B2B 영업 담당자의 하루 — 메일 확인, 미팅 정리, 할 일, 딜 관리, 보고서 — 를 Claude가 정리해 주는 업무 앱. 현업 영업 담당자 피드백으로 "서류 만들기"는 빼고 "읽고 정리하는 시간 줄이기"에 집중했습니다. 거래처별 기본 할인과 품목·시리즈별 예외 할인으로 단가를 자동 계산합니다. 메일에서 확정된 미팅은 달력에 자동으로 들어갑니다.
 
 | 실습 메일 | 품목 | 화면 | 연결 |
 |:--|:--|:--|:--|
 | **20건** (본문·엑셀·워드) | **158종** | **10개** | **Gmail · 캘린더 · Fireflies** |
 
-<img src="07_b2b-sales-agent/screenshots/01_home.jpg" width="100%" alt="B2B영업 자동화 에이전트 홈 화면">
+<img src="07_work-automation-agent/screenshots/01_home.png" width="100%" alt="반복 업무 자동화 에이전트 홈 화면">
 
-[![DEMO](https://img.shields.io/badge/DEMO-%E2%86%92-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/07_b2b-sales-agent/demo.html)
-[![FOLDER](https://img.shields.io/badge/FOLDER-07__b2b--sales--agent-555555?style=for-the-badge)](07_b2b-sales-agent)
+[![DEMO](https://img.shields.io/badge/DEMO-%E2%86%92-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/07_work-automation-agent/demo.html)
+[![FOLDER](https://img.shields.io/badge/FOLDER-07__work--automation--agent-555555?style=for-the-badge)](07_work-automation-agent)
 
 <br>
 
@@ -133,7 +133,7 @@
 | `04_blog-agent-team/` | 블로그 에이전트 팀 설정(에이전트·가이드·스크립트)과 테스트 글 3편 |
 | `05_reels/` | 릴스 EP01·EP02 초안 영상, 커버, 제작시트, 채널 세팅안 |
 | `06_ai-content-agent-team/` | 콘텐츠 에이전트 팀 소개 페이지 — 실행 기록 재생 (HTML) |
-| `07_b2b-sales-agent/` | B2B영업 자동화 에이전트 — 앱 본체, 데모, 화면 캡처, 첨부 읽기 도구, 초기 구글 시트판 |
+| `07_work-automation-agent/` | 반복 업무 자동화 에이전트 — 앱 본체, 데모, 화면 캡처, 첨부 읽기 도구, 초기 구글 시트판 |
 | `assets/` | README 배너 |
 
 </details>

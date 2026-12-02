@@ -1,7 +1,7 @@
-# B2B영업 자동화 에이전트
+# 반복 업무 자동화 에이전트
 
-[![DEMO](https://img.shields.io/badge/DEMO-%EB%B0%94%EB%A1%9C%20%EC%97%B4%EC%96%B4%20%EB%B3%B4%EA%B8%B0-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/07_b2b-sales-agent/demo.html)
-[![CODE](https://img.shields.io/badge/CODE-%EC%95%B1%20%EB%B3%B8%EC%B2%B4-555555?style=for-the-badge)](artifact/B2B영업_자동화_에이전트.html)
+[![DEMO](https://img.shields.io/badge/DEMO-%EB%B0%94%EB%A1%9C%20%EC%97%B4%EC%96%B4%20%EB%B3%B4%EA%B8%B0-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/07_work-automation-agent/demo.html)
+[![CODE](https://img.shields.io/badge/CODE-%EC%95%B1%20%EB%B3%B8%EC%B2%B4-555555?style=for-the-badge)](artifact/반복_업무_자동화_에이전트.html)
 
 > **포트폴리오용 실습 프로젝트입니다.** 화면에 나오는 거래처·담당자·품목·메일·미팅·금액은 모두 직접 만든 **가상 데이터**이며, 실제 회사·인물과 관계가 없습니다.
 
@@ -12,11 +12,11 @@ B2B 부품 영업 담당자가 매일 하는 일 — 메일 확인, 미팅 정�
 
 | 홈 — 오늘 할 일·목표 예측 | 아침 메일 요약 — 한 줄 요약, 긴급 먼저 |
 |:--:|:--:|
-| <img src="screenshots/01_home.jpg" width="400"> | <img src="screenshots/02_mail-brief.jpg" width="400"> |
+| <img src="screenshots/01_home.png" width="400"> | <img src="screenshots/02_mail-brief.png" width="400"> |
 | **메일 처리 — Claude 추천·답장 초안** | **미팅 녹음 — 요약·할 일·다음 일정** |
-| <img src="screenshots/03_mail-action.jpg" width="400"> | <img src="screenshots/04_meeting.jpg" width="400"> |
+| <img src="screenshots/03_mail-action.png" width="400"> | <img src="screenshots/04_meeting.png" width="400"> |
 | **파이프라인 — 단계별 딜·월 예측** | **거래처별 할인 — 품목·시리즈 예외** |
-| <img src="screenshots/05_pipeline.jpg" width="400"> | <img src="screenshots/06_discount.jpg" width="400"> |
+| <img src="screenshots/05_pipeline.png" width="400"> | <img src="screenshots/06_discount.png" width="400"> |
 
 `DEMO`는 가상 데이터를 넣은 미리보기입니다. 화면 이동·필터·할인 계산을 바로 해 볼 수 있습니다. (Claude 호출과 Gmail·캘린더·Fireflies 연결은 실제 앱에서만 동작합니다.)
 
@@ -30,7 +30,7 @@ B2B 부품 영업 담당자가 매일 하는 일 — 메일 확인, 미팅 정�
 | 영업보고서 | 기간(이번 주·지난주·이번 달)을 고르면 미팅·메일·실적·다음 일정을 모아 보고서 초안 작성 |
 | 파이프라인 | 문의 → 견적 → 협상 → 수주 단계별 딜 현황, 수주 확률을 반영한 월 매출 예측, 딜별 할인율 |
 | 거래처 | 거래 현황, 거래처별 기본 할인 + 품목·시리즈·분류별 예외 할인(15% 이상은 승인 경고), 구매 패턴과 다음 거래 제안 |
-| 일정 | 미팅·방문·연락할 날을 한 달력에, Google 캘린더와 연결 |
+| 일정 | 미팅·방문·연락할 날을 한 달력에. 메일에서 날짜·시간이 **확정된** 미팅은 자동 등록(제안·조율 중인 일정은 제외), Google 캘린더는 버튼으로 연결 |
 
 **설계 원칙:** AI는 요약·초안·추천까지만 하고, 메일 발송이나 할인 승인 같은 최종 판단은 담당자가 합니다.
 
@@ -38,7 +38,7 @@ B2B 부품 영업 담당자가 매일 하는 일 — 메일 확인, 미팅 정�
 
 | 경로 | 내용 |
 |---|---|
-| `artifact/B2B영업_자동화_에이전트.html` | 앱 본체 (Claude 아티팩트로 실행) |
+| `artifact/반복_업무_자동화_에이전트.html` | 앱 본체 (Claude 아티팩트로 실행) |
 | `demo.html` | 가상 데이터를 넣은 미리보기 |
 | `screenshots/` | 화면 캡처 |
 | `tools/` | 메일 첨부(xlsx·docx)를 읽어 앱 데이터로 바꾸는 파이썬 도구 |

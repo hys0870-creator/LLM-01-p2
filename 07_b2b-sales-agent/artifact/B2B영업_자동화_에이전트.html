@@ -82,6 +82,7 @@ main{min-width:0;padding-block:24px 64px;padding-left:max(16px,2.2vw);padding-ri
 
 /* KPI */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpis.kpis3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .kpi .l{font-size:12px;color:var(--muted)}
 .kpi .v{font-family:var(--f-mono);font-size:22px;font-weight:500;letter-spacing:-.01em}
@@ -819,14 +820,12 @@ const VIEWS=[
   {id:"deals",nm:"파이프라인",grp:"영업"},
   {id:"leads",nm:"신규 발굴",grp:"영업"},
   {id:"accounts",nm:"거래처",grp:"영업"},
-  {id:"ar",nm:"수금",grp:"영업"},
   {id:"master",nm:"기준정보",grp:"설정"},
   {id:"log",nm:"작업 기록",grp:"설정"},
 ];
 function navCount(id){
   if(id==="leads"){const n=S.leads.filter(l=>["초안","승인"].includes(leadStatus(l))).length;return n?{n}:null}
   if(id==="tax"){const n=S.invoices.filter(i=>i.status==="발행대기").length;return n?{n}:null}
-  if(id==="ar"){const n=S.receivables.filter(r=>arStatus(r).late).length;return n?{n,alert:true}:null}
   if(id==="quotes"){const n=S.quotes.filter(q=>q.status==="작성중").length;return n?{n}:null}
   if(id==="deals"){const n=S.deals.filter(d=>DEAL_OPEN.includes(d.stage)&&d.expectDate&&d.expectDate<today()).length;return n?{n,alert:true}:null}
   if(id==="meetings"){const n=S.meetings.filter(m=>m.status==="정리 전").length;return n?{n}:null}
@@ -888,7 +887,6 @@ function vHome(){
   const fu=S.leads.filter(l=>leadStatus(l)==="후속대상").length;if(fu)todos.push({c:"bad",t:`${cfg().followDays}일 넘게 답이 없는 리드 ${fu}건, 후속 연락이 필요해요`,go:"leads",f:"후속대상"});
   const mtw=S.meetings.filter(m=>m.status==="정리 전");if(mtw.length)todos.push({c:"warn",t:`요약 안 한 미팅 녹음 ${mtw.length}건`,go:"meetings"});
   const mtd2=S.meetings.filter(m=>m.status==="정리됨");if(mtd2.length)todos.push({c:"acc",t:`요약만 하고 처리 안 한 미팅 ${mtd2.length}건`,go:"meetings"});
-  if(late.length)todos.push({c:"bad",t:`연체 ${late.length}건 (₩${won(late.reduce((a,r)=>a+r.amount,0))}) 리마인드가 필요해요`,go:"ar"});
   /* 거래처 다음 연락일 */
   S.clients.filter(c=>c.다음연락&&c.다음연락<=today()).forEach(c=>{const late=daysBetween(c.다음연락,today());
     todos.push({c:"warn",t:`${c.상호} 연락할 날${late>0?` (${late}일 지남)`:""}${c.다음연락메모?` — ${c.다음연락메모}`:""}`,go:"accounts",acct:c.id})});
@@ -907,10 +905,9 @@ function vHome(){
   return `
   <div class="top"><div><h1>오늘의 영업 업무</h1><p>${esc(today())} (${"일월화수목금토"[new Date(today()+"T00:00:00").getDay()]})</p></div>
     <div class="row"><button class="btn" data-go="meetings">미팅 녹음 정리</button><button class="btn primary" data-go="report">영업보고서 쓰기</button></div></div>
-  <div class="kpis">
+  <div class="kpis kpis3">
     <button class="kpi kpib" data-go="deals"><span class="l">${Number(tm.slice(5))}월 예측</span><span class="v">₩${won(FC.total)}</span><span class="s">확정 ${won(FC.del)} · 수주 ${won(FC.won)} · 진행 가중 ${won(FC.w)}</span></button>
     <button class="kpi kpib" data-go="calendar"><span class="l">이번 주 한 활동</span><span class="v">${WA.meet+WA.call+WA.mail}<small style="font-size:13px;color:var(--muted)">건</small></span><span class="s">미팅·방문 ${WA.meet} · 통화 ${WA.call} · 처리 메일 ${WA.mail}${wkMeet.length?` · 다음 ${esc(wkMeet[0].date.slice(5).replace("-","/"))}`:""}</span></button>
-    <button class="kpi kpib" data-go="ar"><span class="l">미수금</span><span class="v" style="color:${late.length?"var(--bad)":"inherit"}">₩${won(unpaid.reduce((a,r)=>a+r.amount,0))}</span><span class="s">${late.length?`<b style="color:var(--bad)">연체 ${late.length}건 ₩${won(late.reduce((a,r)=>a+r.amount,0))}</b>`:"연체 없음"} · ${unpaid.length}건</span></button>
     <button class="kpi kpib" data-go="accounts"><span class="l">주의 거래처</span><span class="v">${RK.length}<small style="font-size:13px;color:var(--muted)">곳</small></span><span class="s">${RK.length?esc(RK.slice(0,2).map(x=>String(x.c.상호).replace(/^\(샘플\)\s*/,"")).join(", "))+" 등":"이탈·연체 신호 없음"}</span></button>
   </div>
   ${goalHTML}
@@ -972,7 +969,6 @@ async function gcalCreate(e){const c=client(e.clientId);const allDay=!e.start;
 /* 앱 데이터에서 저절로 생기는 일정: 다음 연락일, 보낸 견적 유효기간 끝, 결제 예정일, 세금계산서 마감 */
 function autoEvents(m){const out=[];
   S.clients.forEach(c=>{if(c.다음연락)out.push({id:"auto-c-"+c.id,auto:true,date:c.다음연락,title:`${c.상호} 연락${c.다음연락메모?" — "+c.다음연락메모:""}`,type:"연락",clientId:c.id,go:"accounts",acct:c.id})});
-  S.receivables.filter(r=>!r.paidAt&&r.dueAt).forEach(r=>out.push({id:"auto-r-"+r.id,auto:true,date:r.dueAt,title:`${client(r.clientId).상호||""} 결제 예정 ₩${won(r.amount)}`,type:"수금",clientId:r.clientId,go:"ar"}));
   return out}
 function eventsOn(d,auto){return S.events.filter(e=>e.date===d).concat(auto.filter(e=>e.date===d)).sort((a,b)=>String(a.start||"99").localeCompare(String(b.start||"99")))}
 function evTime(e){return e.start?`${e.start}${e.end?"–"+e.end:""}`:"하루 종일"}
@@ -1132,14 +1128,14 @@ function vReport(){
   const k=S.sel.rp||"thisweek";const r=rpRange(k);const D=rpData(r);
   const all=sorted(S.reports,"createdAt","desc");if((!S.sel.rep||!S.reports.some(x=>x.id===S.sel.rep))&&all[0])S.sel.rep=all[0].id;const sel=S.reports.find(x=>x.id===S.sel.rep);
   const P=[["thisweek","이번 주"],["lastweek","지난주"],["thismonth","이번 달"],["lastmonth","지난달"]];
-  return `<div class="top"><div><h1>영업보고서</h1><p>기간을 고르면 그동안의 미팅 요약·메일 요약·실적·수금·다음 일정을 모아 Claude가 보고서 초안을 써요</p></div></div>
+  return `<div class="top"><div><h1>영업보고서</h1><p>기간을 고르면 그동안의 미팅 요약·메일 요약·실적·다음 일정을 모아 Claude가 보고서 초안을 써요</p></div></div>
   <section class="card rpmake" aria-labelledby="rpm-h"><div class="cardhead"><div><h2 id="rpm-h">새 보고서 · ${esc(r.label)}</h2><p class="sub">${esc(r.from)} ~ ${esc(r.to)} 데이터로 써요</p></div>
       <div class="row"><div class="filters" role="group" aria-label="기간">${P.map(([v,n])=>`<button class="fbtn" data-tabset="rp" data-tab="${v}" aria-pressed="${k===v}">${n}</button>`).join("")}</div><button class="btn primary" data-act="rp-make" ${S.busy.rp?"disabled":""}>${S.busy.rp?"쓰는 중…":"Claude로 보고서 쓰기"}</button></div></div>
     <div class="akpis rp-k">
       <div class="ak"><span class="l">미팅</span><span class="v num">${D.mts.length}건</span><span class="s">정리됨 ${D.mts.filter(m=>m.ai).length}건${D.mts.some(m=>!m.ai)?` · <b style="color:var(--warn)">정리 전 ${D.mts.filter(m=>!m.ai).length}건</b>`:""}</span></div>
       <div class="ak"><span class="l">한 활동 <span class="note">오늘까지</span></span><span class="v num">${D.acts.meet+D.acts.call+D.acts.mail}건</span><span class="s">미팅·방문 ${D.acts.meet} · 통화 ${D.acts.call} · 처리 메일 ${D.acts.mail} · 새 딜 ${D.acts.deal}</span></div>
       <div class="ak"><span class="l">기간 매출 (납품 공급가)</span><span class="v num">₩${won(D.sales)}</span><span class="s">${D.goal?`${Number(D.m.slice(5))}월 목표 대비 ${Math.round(D.mtd/D.goal*100)}%`:"월 목표 없음"}</span></div>
-      <div class="ak"><span class="l">미수금</span><span class="v num" style="color:${D.late.length?"var(--bad)":"inherit"}">₩${won(D.unpaid.reduce((a,x)=>a+x.amount,0))}</span><span class="s">${D.late.length?`연체 ${D.late.length}건`:"연체 없음"} · 다음 주 일정 ${D.next.length}건</span></div>
+      <div class="ak"><span class="l">다음 주 일정</span><span class="v num">${D.next.length}건</span><span class="s">미팅·방문·통화</span></div>
     </div>
     ${S.msg.rp?`<p class="status ${S.msg.rpC||""}" style="margin:0 22px 16px">${esc(S.msg.rp)}</p>`:""}</section>
   ${all.length?`<div class="secdiv"><span>쓴 보고서 ${all.length}개</span></div><section class="accbar" aria-label="보고서 목록">${all.map(x=>`<button class="accard" data-sel="rep" data-id="${esc(x.id)}" ${sel&&sel.id===x.id?'aria-current="true"':""}>
@@ -1236,7 +1232,6 @@ JSON 하나로만 답해: {"title":"","summary":"","requests":[""],"decisions":[
       미팅:D.mts.map(m=>({날짜:m.date,거래처:nmOf(m.clientId),제목:m.ai?m.ai.title:m.title,정리됨:!!m.ai,요약:m.ai?plainText(m.ai.summary):"(정리 전)",고객요청:m.ai?m.ai.requests:[],결정:m.ai?m.ai.decisions:[],할일:m.ai?m.ai.todos.map(t=>t.text):[],다음일정:m.ai&&m.ai.next||null})),
       메일요약:D.brs.map(b=>({날짜:b.date,요약:plainText(splitBrief(b).main).slice(0,1500)})),
       거래처메모:D.notes.map(n=>({날짜:n.date,거래처:nmOf(n.clientId),종류:n.type,내용:String(n.text||"").slice(0,300)})),
-      수금:{미수:D.unpaid.map(x=>({거래처:nmOf(x.clientId),금액:x.amount,예정일:x.dueAt,상태:arStatus(x).t}))},
       신규발굴:D.leads.map(l=>({회사:l.company,상태:leadStatus(l)})),
       다음주일정:D.next.map(e=>({날짜:e.date,시간:e.start||"하루 종일",제목:e.title,종류:e.type})),
       활동:{미팅방문:D.acts.meet,통화:D.acts.call,처리메일:D.acts.mail,새딜:D.acts.deal},
@@ -1251,7 +1246,7 @@ JSON 하나로만 답해: {"title":"","summary":"","requests":[""],"decisions":[
   ■ 활동 (미팅·방문·통화·처리 메일 건수)
   ■ 주요 미팅·거래처 활동 (거래처마다 한두 줄: 무엇을 논의했고 결과·다음 단계)
   ■ 메일로 들어온 주요 건
-  ■ 이슈·리스크 (미수·연체, 실주 위험 등)
+  ■ 이슈·리스크 (실주 위험, 클레임·납기 문제 등)
   ■ 다음 주 계획 (일정과 할 일)
 - 데이터에 있는 숫자·날짜만 쓰고 지어내지 마. 데이터가 없는 소제목은 "- 해당 없음".
 - 보고서체(~함, ~예정)로 짧게. 전체 40줄 이내.
@@ -1368,7 +1363,6 @@ const MX_ACT={
   "mx-rec":async()=>{const x=mxItem();if(!x)return;if(!sample){S.msg.mrec="이 화면에서는 Claude를 부를 수 없어요. claude.ai에서 열어 주세요.";renderDrawer();return}
     const cid=mxClient(x);const c=client(cid);const t0=Date.now();S.busy.mrec=true;renderDrawer();
     const hist=S.deliveries.filter(d=>d.clientId===cid).sort((p,q)=>q.date.localeCompare(p.date)).slice(0,12).map(d=>`${d.date} ${item(d.itemId).품명||d.itemId} ${d.qty}${item(d.itemId).단위||""} @${d.price}`);
-    const ar=S.receivables.filter(r=>r.clientId===cid&&!r.paidAt).map(r=>`${r.no} ${won(r.amount)}원 예정 ${r.dueAt} (${arStatus(r).t})`);
     const evs=S.events.filter(e=>e.date>=today()&&daysBetween(today(),e.date)<=14).map(e=>`${e.date} ${e.start||"종일"} ${e.title}`);
     try{const r=await sample.json(`너는 B2B 산업부품·소모품 공급사의 노련한 영업 담당자야. 아래 메일을 어떻게 처리할지 추천하고, 바로 쓸 수 있는 답장·할 일·일정·견적을 만들어줘.
 우리 회사: ${cfg().company.상호} — ${cfg().product}
@@ -1376,7 +1370,6 @@ const MX_ACT={
 요약 카드: ${JSON.stringify({company:x.company,person:x.person,kind:x.kind,urgent:!!x.urgent,gist:plainText(x.gist||""),todo:plainText(x.todo||"")})}
 거래처 정보: ${c.상호?JSON.stringify({상호:c.상호,담당자:c.담당자,결제기한일:c.결제기한일,다음연락:c.다음연락||""}):"거래처 목록에 없음(신규·리드일 수 있음)"}
 최근 납품: ${hist.join(" / ")||"없음"}
-미수금: ${ar.join(" / ")||"없음"}
 앞으로 2주 일정: ${evs.join(" / ")||"없음"}
 품목 목록(코드|품명|규격|단위|단가):
 ${S.items.map(mxCatalogLine).join("\n")}
@@ -1498,13 +1491,12 @@ function dealDetail(d){const f=S.form.dl&&S.form.dl.id===d.id?S.form.dl:(S.form.
 async function dealPut(id,data){const cur=S.deals.find(x=>x.id===id)||{};await put("deals",id,Object.assign({},cur,data,{updatedAt:new Date().toISOString()}))}
 /* 메일·미팅에서 딜 만들기 */
 async function dealFrom(o){const id=uid();await put("deals",id,Object.assign({stage:"문의",amount:0,expectDate:addDays(today(),14),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},o));return id}
-/* 이탈 위험 거래처: 평소 주문 간격보다 오래 주문이 없거나, 최근 3개월 매출이 줄었거나, 연체가 있는 곳 */
+/* 이탈 위험 거래처: 평소 주문 간격보다 오래 주문이 없거나, 최근 3개월 매출이 줄어든 곳 */
 function riskClients(){const t=today();return S.clients.map(c=>{const ds=[...new Set(S.deliveries.filter(d=>d.clientId===c.id).map(d=>d.date))].sort();const reasons=[];
     if(ds.length>=3){const gaps=[];for(let i=1;i<ds.length;i++)gaps.push(daysBetween(ds[i-1],ds[i]));const avg=gaps.reduce((a,b)=>a+b,0)/gaps.length;const since=daysBetween(ds[ds.length-1],t);
       if(since>Math.max(12,avg*1.6))reasons.push({t:`평소 ${Math.round(avg)}일마다 주문 → ${since}일째 없음`,c:"warn"})}
     const sum=(a,b)=>S.deliveries.filter(d=>d.clientId===c.id&&d.date>=a&&d.date<b).reduce((x,d)=>x+(Number(d.qty)||0)*(Number(d.price)||0),0);const r3=sum(addDays(t,-90),addDays(t,1)),p3=sum(addDays(t,-180),addDays(t,-90));
     if(p3>0&&r3<p3*0.75)reasons.push({t:`최근 3개월 매출 ${Math.round((1-r3/p3)*100)}% 감소`,c:"warn"});
-    const late=S.receivables.filter(r=>r.clientId===c.id&&!r.paidAt&&arStatus(r).late);if(late.length)reasons.push({t:`연체 ₩${won(late.reduce((a,r)=>a+r.amount,0))}`,c:"bad"});
     return reasons.length?{c,reasons}:null}).filter(Boolean).sort((a,b)=>b.reasons.length-a.reasons.length)}
 function riskCard(){const R=riskClients();return `<section class="card" aria-labelledby="risk-h"><div class="cardhead"><div><h2 id="risk-h">주의 거래처</h2><p class="sub">${R.length?`${R.length}곳 — 먼저 연락해 볼 곳이에요`:"지금은 주의할 거래처가 없어요"}</p></div></div>
   ${R.length?`<ul class="riskl">${R.map(x=>`<li><button class="riskb" data-go="accounts" data-acct="${esc(x.c.id)}"><b>${esc(String(x.c.상호).replace(/^\(샘플\)\s*/,""))}</b><span class="riskr">${x.reasons.map(r=>`<span class="chip ${r.c}">${esc(r.t)}</span>`).join("")}</span><span class="bm-arr" aria-hidden="true">›</span></button></li>`).join("")}</ul>`:""}</section>`}
@@ -1734,7 +1726,7 @@ function vAccounts(){
   const t=today();
   const card=({c,st})=>{const nc=c.다음연락;const ncC=nc?(nc<t?"bad":nc===t?"warn":""):"";
     return `<button class="accard" data-sel="acct" data-id="${esc(c.id)}" ${sel&&sel.id===c.id?'aria-current="true"':""}>
-      <span class="acc-r1"><b>${nmHTML(c.상호)}</b>${st.late.length?`<span class="chip bad">연체 ${st.late.length}</span>`:st.unpaid?`<span class="chip warn">미수 있음</span>`:`<span class="chip ok">정상</span>`}</span>
+      <span class="acc-r1"><b>${nmHTML(c.상호)}</b></span>
       <span class="acc-r2"><span class="note">누적 거래액</span><span class="num">₩${won(st.total)}</span></span>
       <span class="acc-r3"><span>최근 납품 <b>${st.lastDel?esc(st.lastDel.slice(5).replace("-","/")):"—"}</b></span><span class="${ncC}">다음 연락 <b>${nc?esc(nc.slice(5).replace("-","/")):"—"}</b></span></span></button>`};
   return `<div class="top"><div><h1>거래처</h1></div>
@@ -1767,7 +1759,7 @@ function acctDetail(c){const st=acctStats(c.id);
       ${notes.length?`<div class="notes2">${notes.slice(0,3).map(n=>noteHTML(n,false)).join("")}</div>`:`<p class="note" style="margin-top:6px">아직 메모가 없어요.</p>`}</section>`;
   if(tab==="deals")body=items.length?`<div class="tl">${items.map(it=>{const ref=it.k+":"+it.id;const ms=notes.filter(n=>n.ref===ref);
       if(it.k==="statement"){const s=it.s;const r=S.receivables.find(x=>x.id===s.id);const ar=r?arStatus(r):null;
-        return `<details class="tli" data-key="${esc(ref)}" ${S.tlOpen[ref]?"open":""}><summary><span class="tld">${esc(s.month.slice(2).replace("-","."))}월</span><span class="tlm"><b>월 거래명세서</b> <span class="note">${(s.lines||[]).length}건 납품</span>${ms.length?` <span class="chip acc">메모 ${ms.length}</span>`:""}</span><span class="num">₩${won(s.total)}</span>${ar?`<span class="chip ${ar.c}">${esc(ar.t==="완료"&&r.paidAt?`입금 ${r.paidAt.slice(5).replace("-",".")}`:ar.t)}</span>`:""}</summary>
+        return `<details class="tli" data-key="${esc(ref)}" ${S.tlOpen[ref]?"open":""}><summary><span class="tld">${esc(s.month.slice(2).replace("-","."))}월</span><span class="tlm"><b>월 거래명세서</b> <span class="note">${(s.lines||[]).length}건 납품</span>${ms.length?` <span class="chip acc">메모 ${ms.length}</span>`:""}</span><span class="num">₩${won(s.total)}</span></summary>
         <div class="tlb"><table class="t" style="font-size:13px"><tbody>${(s.lines||[]).map(l=>`<tr><td class="mono">${esc((l.date||"").slice(5))}</td><td>${esc(l.name||item(l.itemId).품명||"")}</td><td class="r num">${esc(l.qty)}</td><td class="r num">${won((Number(l.qty)||0)*(Number(l.price)||0))}</td></tr>`).join("")}</tbody></table>
         ${ms.map(n=>noteHTML(n,false)).join("")}<div class="row" style="margin-top:8px"><button class="btn sm" data-act="note-ref" data-ref="${esc(ref)}">이 거래에 메모</button></div></div></details>`}
       const d=it.d;return `<details class="tli" data-key="${esc(ref)}" ${S.tlOpen[ref]?"open":""}><summary><span class="tld">${esc((it.date||"").slice(2).replace(/-/g,"."))}</span><span class="tlm"><b>${esc(d.title)}</b>${ms.length?` <span class="chip acc">메모 ${ms.length}</span>`:""}</span><span class="num">₩${won(d.amount)}</span><span class="chip ${DEAL_C[d.stage]||""}">${esc(d.stage)}</span></summary>
@@ -1806,8 +1798,8 @@ function acctDetail(c){const st=acctStats(c.id);
       <input type="date" class="inline" data-f="nc.date" value="${esc(nc.date)}" aria-label="다음 연락일"><input class="inline nextc-m" data-f="nc.memo" value="${esc(nc.memo)}" placeholder="무엇 때문에 (예: 12월 물량 확인)" aria-label="연락할 내용"><button class="btn sm" data-act="nc-save">저장</button></div>
     <div class="akpis">
       <div class="ak"><span class="l">최근 3개월 월평균</span><span class="v num">₩${won(recent3/3)}</span><span class="s">${esc(byM[2].m.slice(5))}~${esc(byM[4].m.slice(5))}월 납품</span></div>
-      <div class="ak"><span class="l">미수금</span><span class="v num" style="color:${st.late.length?"var(--bad)":"inherit"}">₩${won(st.unpaid)}</span><span class="s">${st.late.length?`<b style="color:var(--bad)">연체 ${st.late.length}건</b>`:"연체 없음"}</span></div>
-      <div class="ak"><span class="l">평균 입금</span><span class="v num">${st.avgPay==null?"—":st.avgPay+"일"}</span><span class="s">기한 ${esc(c.결제기한일||30)}일</span></div>
+      <div class="ak"><span class="l">누적 거래액</span><span class="v num">₩${won(st.total)}</span><span class="s">${st.first?esc(st.first.replace("-","."))+"부터":""}</span></div>
+      <div class="ak"><span class="l">최근 납품</span><span class="v num">${st.lastDel?esc(st.lastDel.slice(5).replace("-","/")):"—"}</span><span class="s">${st.lastDel?daysBetween(st.lastDel,today())+"일 전":"납품 기록 없음"}</span></div>
     </div>
     <div class="tabs2" role="tablist">${TABS.map(([k,n])=>`<button class="tab2" role="tab" data-tabset="atab" data-tab="${k}" aria-selected="${tab===k}">${n}</button>`).join("")}</div>
     <div class="tabbody">${body}</div>
@@ -1962,26 +1954,6 @@ function vTax(){
     ${S.form.ap&&S.form.ap.k==="tax"?"":`<div class="row" style="margin-top:10px"><button class="btn" data-copy="aside-tax">프롬프트 복사</button><button class="btn" data-act="aside-run" data-p="tax" ${S.busy.aside?"disabled":""}>${S.busy.aside?"어사이드 실행 중…":"어사이드로 실행"}</button><button class="btn ghost" data-act="ap-edit" data-k="tax">수정</button></div>`}
     <p class="status ${S.msg.asideC||""}" style="margin-top:8px">${esc(S.msg.aside||"처음 한 번은 홈택스 일괄발급 양식의 열 순서를 확인해 주세요.")}</p>
     ${S.asideOut&&S.asideFor==="tax"?`<div class="prompt" style="margin-top:8px">${esc(S.asideOut)}</div>`:""}</section>`}
-
-/* ---------- 화면: 수금 ---------- */
-function vAR(){
-  const list=S.receivables.slice().sort((a,b)=>(a.paidAt?1:0)-(b.paidAt?1:0)||String(a.dueAt).localeCompare(b.dueAt));
-  const un=list.filter(r=>!r.paidAt),late=un.filter(r=>arStatus(r).late),soon=un.filter(r=>arStatus(r).c==="warn");
-  return `<div class="top"><div><h1>수금</h1><p>결제 예정일이 지나면 연체로 표시하고, 정중한 리마인드 메일을 Claude가 써 줘요</p></div></div>
-  <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-    <div class="kpi"><span class="l">미수 합계</span><span class="v">₩${won(un.reduce((a,r)=>a+r.amount,0))}</span><span class="s">${un.length}건</span></div>
-    <div class="kpi"><span class="l">연체</span><span class="v" style="color:${late.length?"var(--bad)":"inherit"}">₩${won(late.reduce((a,r)=>a+r.amount,0))}</span><span class="s">${late.length}건</span></div>
-    <div class="kpi"><span class="l">7일 안에 만기</span><span class="v">₩${won(soon.reduce((a,r)=>a+r.amount,0))}</span><span class="s">${soon.length}건</span></div></div>
-  <details class="card aradd" data-key="ar-add" ${S.tlOpen["ar-add"]?"open":""}><summary><b>청구(미수) 추가</b> <span class="note">ERP에서 계산서를 발행한 뒤 결제 예정만 여기 적어 두면 연체·리마인드를 챙겨요</span></summary>
-    ${(()=>{const f=S.form.ar||(S.form.ar={billedAt:today()});return `<div class="fields f4" style="margin-top:10px"><div class="f"><label for="ar-c">거래처</label><select id="ar-c" data-f="ar.clientId"><option value="">선택</option>${S.clients.map(c=>`<option value="${esc(c.id)}" ${f.clientId===c.id?"selected":""}>${esc(c.상호)}</option>`).join("")}</select></div>
-      <div class="f"><label for="ar-a">청구 금액(부가세 포함)</label><input id="ar-a" class="num" data-f="ar.amount" value="${esc(f.amount||"")}" inputmode="numeric" placeholder="예: 1452000"></div>
-      <div class="f"><label for="ar-b">청구일</label><input id="ar-b" type="date" data-f="ar.billedAt" value="${esc(f.billedAt||"")}"></div>
-      <div class="f"><label for="ar-d">결제 예정일</label><input id="ar-d" type="date" data-f="ar.dueAt" value="${esc(f.dueAt||"")}"></div></div>
-      <div class="row" style="margin-top:10px"><input class="inline" data-f="ar.no" value="${esc(f.no||"")}" placeholder="계산서 번호 (선택)" style="max-width:240px"><button class="btn primary" data-act="ar-add">추가</button></div>`})()}</details>
-  <div class="tw"><table class="t"><thead><tr><th>명세서</th><th>거래처</th><th class="r">청구액</th><th>결제 예정일</th><th>상태</th><th>마지막 리마인드</th><th></th></tr></thead><tbody>
-  ${list.length?list.map(r=>{const s=arStatus(r);return `<tr><td class="mono" style="font-size:12px">${esc(r.no)}</td><td>${esc(client(r.clientId).상호||"")}</td><td class="r num">${won(r.amount)}</td><td class="mono">${esc(r.dueAt)}</td><td><span class="chip ${s.c}">${esc(s.t)}</span></td><td class="mono" style="font-size:12px">${esc(r.remindedAt||"—")}</td>
-  <td><div class="row" style="flex-wrap:nowrap">${r.paidAt?`<span class="note">${esc(r.paidAt)} 입금</span>`:`<button class="btn sm" data-act="ar-paid" data-id="${esc(r.id)}">입금 확인</button>${s.late?`<button class="btn sm primary" data-act="ar-remind" data-id="${esc(r.id)}" ${S.busy["r"+r.id]?"disabled":""}>${S.busy["r"+r.id]?"쓰는 중…":"리마인드 메일"}</button>`:""}`}</div></td></tr>`}).join(""):`<tr><td colspan="7"><div class="empty">아직 수금 일정이 없어요. 거래명세서를 만들면 자동으로 생겨요.</div></td></tr>`}
-  </tbody></table></div>`}
 
 /* ---------- 화면: 기준정보 ---------- */
 function vMaster(){
@@ -2404,7 +2376,6 @@ JSON 배열로만 답해: [{"company":"","industry":"","signal":"","source":"기
       월별거래액:monthly,
       품목별패턴:p.rows.map(r=>({itemId:r.id,품명:r.name,규격:r.spec,월평균수량:r.avg,지난달수량:r.lastQ,추세:r.trend,구매빈도:r.freq,평균간격일:r.gap,마지막구매:r.last,다음주문예상:r.next,평균단가:r.unit,정가:r.listPrice})),
       안산품목:p.cross.map(x=>({itemId:x.id,품명:x.name,규격:x.spec,정가:x.price,사는다른거래처:x.buyers})),
-      결제:{평균입금일수:st.avgPay,늦은입금횟수:st.lateCnt,미수금:st.unpaid,연체:st.late.map(r=>({명세서:r.no,금액:r.amount,예정일:r.dueAt}))},
       견적이력:S.quotes.filter(q=>q.clientId===c.id).map(q=>({번호:q.no,날짜:q.date,상태:q.status,품목:(q.lines||[]).map(l=>({itemId:l.itemId,수량:l.qty,단가:l.price}))})),
       메모:sorted(S.notes.filter(n=>n.clientId===c.id),"date","desc").slice(0,8).map(n=>({날짜:n.date,종류:n.type,내용:n.text})),
       할인조건:discText(c.id),
@@ -2521,8 +2492,6 @@ JSON 하나로만 답해: {"summary":"","recs":[{"type":"","title":"","reason":"
   "imp-save":async()=>{const I=S.imp;if(!I)return;const ok=I.rows.filter(x=>x.ok);let n=0;
     for(const x of ok){const id="erp-"+mailKey(x.date,[x.cid,x.iid,x.qty,x.price].join("|")).slice(2);await put("deliveries",id,{clientId:x.cid,date:x.date,itemId:x.iid,qty:x.qty,price:x.price,statementNo:"",source:"erp",file:I.name,createdAt:new Date().toISOString()});n++}
     S.imp=null;toast(`납품 ${n}건을 저장했어요. 홈의 매출·목표 달성률과 거래처 구매 이력에 반영돼요.`)},
-  "ar-add":async()=>{const f=S.form.ar||{};const amt=Number(String(f.amount||"").replace(/[^0-9]/g,""))||0;if(!f.clientId||!amt||!f.dueAt){toast("거래처·금액·결제 예정일을 넣어 주세요.");return}
-    const no=String(f.no||"").trim()||`BILL-${(f.billedAt||today()).replace(/-/g,"")}-${f.clientId}`;await put("receivables",no,{no,clientId:f.clientId,amount:amt,billedAt:f.billedAt||today(),dueAt:f.dueAt,paidAt:"",remindedAt:""});S.form.ar={};toast("청구(미수)를 추가했어요.")},
   "nc-save":async()=>{const c=client(S.sel.acct);const n=S.form.nc||{};if(!c.id)return;await patch("clients",c.id,{다음연락:n.date||"",다음연락메모:String(n.memo||"").trim()});toast(n.date?`${String(n.date).slice(5).replace("-","/")}에 연락하도록 잡았어요. 그날 오늘 할 일에 떠요.`:"다음 연락일을 지웠어요.")},
   "quote-del":async()=>{await del("quotes",S.form.quote.id);S.sel.quote=null;S.form.quote=null},
   "quote-pdf":()=>{const q=S.form.quote;savePdf(`견적서_${client(q.clientId).상호||""}_${q.no}`)},
@@ -2554,12 +2523,6 @@ JSON 하나로만 답해: {"summary":"","recs":[{"type":"","title":"","reason":"
       await downloads.save({filename:name,data:new Blob([out])});for(const i of w)await patch("invoices",i.id,{status:"파일생성"});await logJob("홈택스 파일","tax",0,Date.now()-t0);toast("엑셀을 저장했어요. 홈택스 양식 열 순서와 맞는지 처음 한 번 확인해 주세요.")}
     catch(e){toast(e&&e.code==="declined"?"저장을 취소했어요.":"엑셀 저장에 실패했어요.")}},
   "tax-done":async(b)=>{await patch("invoices",b.dataset.id,{status:"발행완료",issuedAt:today()})},
-  "ar-paid":async(b)=>{await patch("receivables",b.dataset.id,{paidAt:today()});toast("입금 확인으로 바꿨어요.")},
-  "ar-remind":async(b)=>{const r=S.receivables.find(x=>x.id===b.dataset.id),c=client(r.clientId),m=cfg().mail;const d={담당자:c.담당자||"담당자",번호:r.no,합계:won(r.amount),예정일:r.dueAt,내회사:cfg().company.상호};
-    let body=fill(m.remind_body,d);const t0=Date.now();
-    if(sample){S.busy["r"+r.id]=true;render();try{const late=arStatus(r).late;const x=await sample(`거래처에 보낼 결제 리마인드 메일 본문을 한국어로 써줘. 관계를 해치지 않게 정중하고 짧게(4문장), 이미 입금했을 수 있다는 여지를 남기고, 금액·명세서번호·예정일을 정확히 넣어. 본문만 답해.
-담당자: ${d.담당자} / 명세서: ${r.no} / 금액: ${d.합계}원 / 결제 예정일: ${r.dueAt} (연체 ${late}일) / 우리 회사: ${d.내회사} / 입금 계좌: ${cfg().company.계좌}`,{modelTier:"quick"});body=x.text.trim()}catch(e){toast(sampleErr(e)+" 기본 문구로 열게요.")}finally{S.busy["r"+r.id]=false}}
-    await patch("receivables",r.id,{remindedAt:today()});await logJob("미수금 리마인드","remind",1,Date.now()-t0);mailModal(c.이메일,fill(m.remind_subject,d),body+"\n\n"+m.signature)},
   "cfg-save":async()=>{const d=S.form.cfg;d.followDays=Number(d.followDays)||3;Object.keys(d.manual).forEach(k=>d.manual[k]=Number(d.manual[k])||0);await saveCfg(d);S.form.cfg=null;toast("저장했어요.")},
   "row-add":async(b)=>{const col=b.dataset.col;const pre=col==="clients"?"C":"P";const ids=S[col].map(x=>+String(x.id).replace(/\D/g,"")||0);const id=pre+String((ids.length?Math.max(...ids):0)+1).padStart(col==="clients"?3:2,"0");
     await put(col,id,col==="clients"?{상호:"새 거래처",결제기한일:30}:{품명:"새 품목",단가:0})},
@@ -2581,7 +2544,7 @@ function render(){const ae=document.activeElement;
   /* 할 일 입력칸은 계속 쓰는 곳이라, 커서를 지키면서 바로 다시 그립니다 */
   if(ae&&ae.id==="td-text"){const v=ae.value,p=ae.selectionStart;pending=false;ae.blur();renderNow();const n=document.getElementById("td-text");if(n){n.value=v;n.focus();try{n.setSelectionRange(p,p)}catch(e){}}return}
   if(isEditing()){pending=true;return}renderNow()}
-function renderNow(){pending=false;renderNav();const V={home:vHome,inbox:vInbox,leads:vLeads,accounts:vAccounts,calendar:vCalendar,deals:vDeals,meetings:vMeetings,report:vReport,ar:vAR,master:vMaster,log:vLog};
+function renderNow(){pending=false;renderNav();const V={home:vHome,inbox:vInbox,leads:vLeads,accounts:vAccounts,calendar:vCalendar,deals:vDeals,meetings:vMeetings,report:vReport,master:vMaster,log:vLog};
   let pre="";if(S.mode==="local")pre=`<div class="banner">저장소에 연결되지 않아 입력한 내용이 이 창을 닫으면 사라져요. claude.ai에서 열면 저장돼요.</div>`;
   else if(S.mode==="loading")pre=`<div class="banner info">데이터를 불러오는 중이에요…</div>`;else if(S.mode==="slow")pre=`<div class="banner">데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요.</div>`;
   else if(S.mode==="readonly")pre=`<div class="banner info">보기 전용이에요. 고친 내용은 저장되지 않아요.</div>`;

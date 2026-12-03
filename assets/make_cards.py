@@ -81,8 +81,56 @@ def header():
              f'<text x="1134" y="146" fill="{CREAM}" font-size="16">담당자</text><text x="1134" y="170" fill="{CREAM}" font-size="16">확인</text></g>')
     g.append('</g>')
     s += g
+    s.append(flow(ins, outs))
     s.append('</g></svg>')
     save("header.svg", "".join(s))
+
+# 빛 흐름: 입력 3곳 → AI(맥박) → 결과 3곳(반짝) → 담당자 확인(빛남), 3.8초마다 반복
+CYCLE, START = 3.8, 1.7
+FLOW_CSS = f'''<style>
+.cm{{stroke-dasharray:.26 2;stroke-dashoffset:.26;opacity:0;animation:{CYCLE}s linear {START}s infinite both}}
+.s1{{animation-name:s1}}.s2{{animation-name:s2}}.s3{{animation-name:s3}}
+@keyframes s1{{0%{{stroke-dashoffset:.26;opacity:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}}3%{{opacity:1}}27%{{opacity:1}}30%,100%{{stroke-dashoffset:-1;opacity:0}}}}
+@keyframes s2{{0%,33%{{stroke-dashoffset:.26;opacity:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}}36%{{opacity:1}}55%{{opacity:1}}58%,100%{{stroke-dashoffset:-1;opacity:0}}}}
+@keyframes s3{{0%,61%{{stroke-dashoffset:.26;opacity:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}}64%{{opacity:1}}79%{{opacity:1}}82%,100%{{stroke-dashoffset:-1;opacity:0}}}}
+.pl{{opacity:0;transform-box:fill-box;transform-origin:center;animation:{CYCLE}s ease-out {START}s infinite both}}
+.p1{{animation-name:p1}}.p2{{animation-name:p2}}.p3{{animation-name:p3}}.p4{{animation-name:p4}}
+@keyframes p1{{0%,27%{{opacity:0;transform:scale(1)}}31%{{opacity:.75;transform:scale(1)}}50%,100%{{opacity:0;transform:scale(1.55)}}}}
+@keyframes p2{{0%,55%{{opacity:0}}59%{{opacity:1}}72%,100%{{opacity:0}}}}
+@keyframes p3{{0%,79%{{opacity:0;transform:scale(1)}}83%{{opacity:.85;transform:scale(1)}}100%{{opacity:0;transform:scale(1.18)}}}}
+@keyframes p4{{0%,80%{{opacity:0;transform:scale(1)}}84%{{opacity:.9;transform:scale(1.02)}}100%{{opacity:0;transform:scale(1.4)}}}}
+.core{{opacity:0;animation:{CYCLE}s ease-out {START}s infinite both}}
+.c1{{animation-name:c1}}
+@keyframes c1{{0%,28%{{opacity:0}}32%{{opacity:.18}}45%,100%{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{.cm,.pl,.core{{animation:none!important;opacity:0}}}}
+</style>'''
+
+def flow(ins, outs):
+    def comet(d, stage, halo, edge=None):
+        if edge:  # 흰 빛: 검은 테두리를 두르고 그 안을 흰색으로
+            return (f'<path class="cm {stage}" pathLength="1" d="{d}" stroke="{halo}" stroke-width="10" stroke-linecap="round" fill="none" filter="url(#glow)"/>'
+                    f'<path class="cm {stage}" pathLength="1" d="{d}" stroke="{edge}" stroke-width="6" stroke-linecap="round" fill="none"/>'
+                    f'<path class="cm {stage}" pathLength="1" d="{d}" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" fill="none"/>')
+        # 색 번짐(halo) 위에 흰 심지(core) — 선을 따라 빛 한 줄기가 지나감
+        return (f'<path class="cm {stage}" pathLength="1" d="{d}" stroke="{halo}" stroke-width="9" stroke-linecap="round" fill="none" filter="url(#glow)"/>'
+                f'<path class="cm {stage}" pathLength="1" d="{d}" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>')
+    f = [FLOW_CSS, '<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="320"><feGaussianBlur stdDeviation="3.2"/></filter></defs>']
+    for i in range(len(ins)):
+        y = 62 + i * 70
+        f.append(comet(f"M698 {y + 21} C 736 {y + 21}, 736 152, 774 152", "s1", "#FFFFFF", INK))
+    # AI: 물결처럼 퍼지는 고리 + 안쪽이 잠깐 밝아짐
+    f.append(f'<circle class="pl p1" cx="818" cy="152" r="50" fill="none" stroke="{WINE}" stroke-width="3"/>')
+    f.append(f'<circle class="core c1" cx="818" cy="152" r="44" fill="#FFFFFF"/>')
+    for i in range(len(outs)):
+        y = 62 + i * 70
+        f.append(comet(f"M862 152 C 896 152, 896 {y + 21}, 930 {y + 21}", "s2", WINE))
+        f.append(f'<rect class="pl p2" x="928" y="{y - 2}" width="120" height="46" rx="23" fill="none" stroke="#FFFFFF" stroke-width="3" filter="url(#glow)"/>')
+        f.append(f'<rect class="pl p2" x="930" y="{y}" width="116" height="42" rx="21" fill="none" stroke="{BLUE_D}" stroke-width="1.5"/>')
+        f.append(comet(f"M1046 {y + 21} C 1068 {y + 21}, 1068 152, 1090 152", "s3", BLUE_D))
+    # 담당자 확인: 테두리가 빛나며 퍼짐
+    f.append(f'<rect class="pl p3" x="1085" y="105" width="98" height="94" rx="14" fill="none" stroke="{INK}" stroke-width="7" filter="url(#glow)"/>')
+    f.append(f'<rect class="pl p4" x="1086" y="106" width="96" height="92" rx="13" fill="none" stroke="{INK}" stroke-width="2"/>')
+    return "".join(f)
 
 def featured():
     # 왼쪽: 무엇을 하는 앱인지 / 오른쪽: 자동화한 일 5가지 (입력 → 결과)

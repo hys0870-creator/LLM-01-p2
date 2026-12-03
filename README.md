@@ -38,7 +38,7 @@
 
 | 실습 메일 | 품목 | 화면 | 연결 |
 |:--|:--|:--|:--|
-| **20건** (본문·엑셀·워드) | **158종** | **10개** | **Gmail · 캘린더 · Fireflies** |
+| **30건** (본문·엑셀·워드) | **158종** | **10개** | **Gmail · 캘린더 · Fireflies** |
 
 <img src="07_work-automation-agent/screenshots/01_home.png" width="100%" alt="반복 업무 자동화 에이전트 홈 화면">
 

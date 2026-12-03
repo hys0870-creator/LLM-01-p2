@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330">
-  <style>
-    .k{font:600 15px 'Helvetica Neue',Arial,sans-serif;letter-spacing:4px;fill:#a8a8a8}
-    .n{font:800 78px 'Helvetica Neue',Arial,sans-serif;letter-spacing:-1px;fill:#ffffff}
-    .t{font:500 25px 'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;fill:#e9e9e9}
-    .g{font:600 15px 'Helvetica Neue',Arial,sans-serif;letter-spacing:4px;fill:#d9d9d9}
-  </style>
-  <rect width="1200" height="330" fill="#141414"/>
-  <rect x="0" y="0" width="170" height="5" fill="#d4ff3f"/>
-  <text x="60" y="62" class="k">SELECTED WORK</text>
-  <text x="1140" y="62" class="k" text-anchor="end">PORTFOLIO / 2026</text>
-  <text x="56" y="152" class="n">YOON HYOUN SU</text>
-  <text x="60" y="200" class="t">고객사의 문제를 데이터로 풀어 제안하는 B2B 영업</text>
-  <line x1="60" y1="240" x2="1140" y2="240" stroke="#3a3a3a" stroke-width="1"/>
-  <text x="60" y="285" class="g">B2B PROPOSAL</text>
-  <text x="330" y="285" class="g">SALES AUTOMATION</text>
-  <text x="680" y="285" class="g">AI AGENT</text>
-  <circle cx="1132" cy="280" r="7" fill="#d4ff3f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320"><style>
+.up{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.75s}.d4{animation-delay:1s}
+.fade{animation:fade 1s ease-out both}
+
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+.slide{animation:slide .9s cubic-bezier(.2,.8,.2,1) both}
+.pop{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+.spin{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.breathe{animation:breathe 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes up{from{transform:translateY(70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.draw{stroke-dashoffset:0}}
+</style><defs><pattern id="gh" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#E4DFD8" stroke-width="1"/></pattern><filter id="bh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs><clipPath id="ch"><rect width="1200" height="320" rx="18"/></clipPath><g clip-path="url(#ch)" font-family="'Pretendard','IBM Plex Sans KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"><rect width="1200" height="320" fill="#F4F2EE"/><rect width="1200" height="320" fill="url(#gh)"/><g class="breathe"><g class="spin"><g fill="#7C1C22" fill-opacity="0.55" filter="url(#bh)"><circle cx="1150" cy="20" r="45.5"/><ellipse cx="1221.5" cy="20.0" rx="54.6" ry="39.0" transform="rotate(0.0 1221.5 20.0)"/><ellipse cx="1185.8" cy="81.9" rx="54.6" ry="39.0" transform="rotate(60.0 1185.8 81.9)"/><ellipse cx="1114.2" cy="81.9" rx="54.6" ry="39.0" transform="rotate(120.0 1114.2 81.9)"/><ellipse cx="1078.5" cy="20.0" rx="54.6" ry="39.0" transform="rotate(180.0 1078.5 20.0)"/><ellipse cx="1114.2" cy="-41.9" rx="54.6" ry="39.0" transform="rotate(240.0 1114.2 -41.9)"/><ellipse cx="1185.8" cy="-41.9" rx="54.6" ry="39.0" transform="rotate(300.0 1185.8 -41.9)"/></g></g></g><g class="breathe"><g class="spin"><g fill="#A9C3DA" fill-opacity="0.75" filter="url(#bh)"><circle cx="40" cy="300" r="31.5"/><ellipse cx="89.5" cy="300.0" rx="37.8" ry="27.0" transform="rotate(0.0 89.5 300.0)"/><ellipse cx="64.8" cy="342.9" rx="37.8" ry="27.0" transform="rotate(60.0 64.8 342.9)"/><ellipse cx="15.3" cy="342.9" rx="37.8" ry="27.0" transform="rotate(120.0 15.3 342.9)"/><ellipse cx="-9.5" cy="300.0" rx="37.8" ry="27.0" transform="rotate(180.0 -9.5 300.0)"/><ellipse cx="15.2" cy="257.1" rx="37.8" ry="27.0" transform="rotate(240.0 15.2 257.1)"/><ellipse cx="64.8" cy="257.1" rx="37.8" ry="27.0" transform="rotate(300.0 64.8 257.1)"/></g></g></g><g class="slide"><text x="70" y="88" fill="#151515" font-size="20" font-weight="500">영업 현장의 반복 업무를</text><text x="66" y="160" fill="#151515" font-size="64" font-weight="900" letter-spacing="-2">윤현수</text></g><g class="slide d1"><text x="70" y="208" fill="#151515" font-size="20" font-weight="500">거래처의 말과 자료를 <tspan font-weight="800" text-decoration="underline">빠르게 읽고</tspan>, 다음 할 일로 바꿉니다</text></g><text class="fade d3" x="70" y="262" fill="#7C1C22" font-size="14" font-weight="800" letter-spacing="3">B2B SALES · AI WORK AUTOMATION</text><g font-size="16" font-weight="700" text-anchor="middle"><g class="pop d1"><rect x="578" y="62" width="120" height="42" rx="21" fill="#FFFFFF" stroke="#151515" stroke-width="2"/><text x="638" y="89" fill="#151515">메일</text></g><path class="draw d2" pathLength="1" d="M698 83 C 736 83, 736 152, 774 152" stroke="#151515" stroke-opacity="0.45" stroke-width="2" fill="none"/><g class="pop d1"><rect x="578" y="132" width="120" height="42" rx="21" fill="#FFFFFF" stroke="#151515" stroke-width="2"/><text x="638" y="159" fill="#151515">엑셀·워드</text></g><path class="draw d2" pathLength="1" d="M698 153 C 736 153, 736 152, 774 152" stroke="#151515" stroke-opacity="0.45" stroke-width="2" fill="none"/><g class="pop d1"><rect x="578" y="202" width="120" height="42" rx="21" fill="#FFFFFF" stroke="#151515" stroke-width="2"/><text x="638" y="229" fill="#151515">미팅 녹음</text></g><path class="draw d2" pathLength="1" d="M698 223 C 736 223, 736 152, 774 152" stroke="#151515" stroke-opacity="0.45" stroke-width="2" fill="none"/><g class="pop d2"><circle cx="818" cy="152" r="44" fill="#7C1C22"/><circle cx="818" cy="152" r="56" fill="none" stroke="#7C1C22" stroke-opacity="0.3" stroke-width="2"/><text x="818" y="160" fill="#FFFFFF" font-size="24" font-weight="900">AI</text></g><path class="draw d3" pathLength="1" d="M862 152 C 896 152, 896 83, 930 83" stroke="#7C1C22" stroke-opacity="0.55" stroke-width="2" fill="none"/><g class="pop d3"><rect x="930" y="62" width="116" height="42" rx="21" fill="#A9C3DA"/><text x="988" y="89" fill="#151515">할 일</text></g><path class="draw d4" pathLength="1" d="M1046 83 C 1068 83, 1068 152, 1090 152" stroke="#151515" stroke-opacity="0.55" stroke-width="2" fill="none"/><path class="draw d3" pathLength="1" d="M862 152 C 896 152, 896 153, 930 153" stroke="#7C1C22" stroke-opacity="0.55" stroke-width="2" fill="none"/><g class="pop d3"><rect x="930" y="132" width="116" height="42" rx="21" fill="#A9C3DA"/><text x="988" y="159" fill="#151515">견적 계산</text></g><path class="draw d4" pathLength="1" d="M1046 153 C 1068 153, 1068 152, 1090 152" stroke="#151515" stroke-opacity="0.55" stroke-width="2" fill="none"/><path class="draw d3" pathLength="1" d="M862 152 C 896 152, 896 223, 930 223" stroke="#7C1C22" stroke-opacity="0.55" stroke-width="2" fill="none"/><g class="pop d3"><rect x="930" y="202" width="116" height="42" rx="21" fill="#A9C3DA"/><text x="988" y="229" fill="#151515">일정</text></g><path class="draw d4" pathLength="1" d="M1046 223 C 1068 223, 1068 152, 1090 152" stroke="#151515" stroke-opacity="0.55" stroke-width="2" fill="none"/><g class="pop d4"><rect x="1090" y="110" width="88" height="84" rx="10" fill="#151515"/><text x="1134" y="146" fill="#ECE7DF" font-size="16">담당자</text><text x="1134" y="170" fill="#ECE7DF" font-size="16">확인</text></g></g></g></svg>

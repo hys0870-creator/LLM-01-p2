@@ -3,9 +3,9 @@
 
 ## 01&nbsp; 대표 프로젝트
 
-<a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/07_work-automation-agent/demo.html"><img src="assets/card-automation.svg" width="100%" alt="반복 업무 자동화 에이전트"></a>
+<a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/07_work-automation-agent/demo.html"><img src="assets/card-automation.svg" width="100%" alt="반복 업무 자동화 에이전트"></a>
 
-<a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/07_work-automation-agent/demo.html"><img src="https://img.shields.io/badge/%EB%8D%B0%EB%AA%A8%20%EB%B0%94%EB%A1%9C%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="데모 바로 보기" height="30"></a>&nbsp;<a href="07_work-automation-agent#화면"><img src="https://img.shields.io/badge/%ED%99%94%EB%A9%B4%208%EC%9E%A5-151515?style=flat-square" alt="화면 8장" height="30"></a>&nbsp;<a href="07_work-automation-agent#첨부-분석-예시-실습-메일-10통-중"><img src="https://img.shields.io/badge/%EC%B2%A8%EB%B6%80%20%EB%B6%84%EC%84%9D%20%EC%98%88%EC%8B%9C-151515?style=flat-square" alt="첨부 분석 예시" height="30"></a>&nbsp;<a href="07_work-automation-agent/설계도.pdf"><img src="https://img.shields.io/badge/%EC%84%A4%EA%B3%84%EB%8F%84-4F7593?style=flat-square" alt="설계도" height="30"></a>&nbsp;<a href="07_work-automation-agent"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="30"></a>
+<a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/07_work-automation-agent/demo.html"><img src="https://img.shields.io/badge/%EB%8D%B0%EB%AA%A8%20%EB%B0%94%EB%A1%9C%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="데모 바로 보기" height="30"></a>&nbsp;<a href="07_work-automation-agent#화면"><img src="https://img.shields.io/badge/%ED%99%94%EB%A9%B4%208%EC%9E%A5-151515?style=flat-square" alt="화면 8장" height="30"></a>&nbsp;<a href="07_work-automation-agent#첨부-분석-예시-실습-메일-10통-중"><img src="https://img.shields.io/badge/%EC%B2%A8%EB%B6%80%20%EB%B6%84%EC%84%9D%20%EC%98%88%EC%8B%9C-151515?style=flat-square" alt="첨부 분석 예시" height="30"></a>&nbsp;<a href="07_work-automation-agent/설계도.pdf"><img src="https://img.shields.io/badge/%EC%84%A4%EA%B3%84%EB%8F%84-4F7593?style=flat-square" alt="설계도" height="30"></a>&nbsp;<a href="07_work-automation-agent"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="30"></a>
 
 <details>
 <summary><b>이 프로젝트에서 한 일</b> — 눌러서 펼치기</summary>
@@ -26,22 +26,22 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/02_borntowin-musinsa-proposal/proposal_v19_final.html"><img src="assets/card-borntowin.svg" width="100%" alt="본투윈 × 무신사 팝업 제안서"></a>
-      <p><a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/02_borntowin-musinsa-proposal/proposal_v19_final.html"><img src="https://img.shields.io/badge/%EC%A0%9C%EC%95%88%EC%84%9C%20%EB%B3%B4%EA%B8%B0-4F7593?style=flat-square" alt="제안서 보기" height="26"></a>&nbsp;<a href="02_borntowin-musinsa-proposal/motion_20s.mp4"><img src="https://img.shields.io/badge/20%EC%B4%88%20%EB%AA%A8%EC%85%98%20%EC%98%81%EC%83%81-151515?style=flat-square" alt="20초 모션 영상" height="26"></a></p>
+      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/02_borntowin-musinsa-proposal/proposal_v19_final.html"><img src="assets/card-borntowin.svg" width="100%" alt="본투윈 × 무신사 팝업 제안서"></a>
+      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/02_borntowin-musinsa-proposal/proposal_v19_final.html"><img src="https://img.shields.io/badge/%EC%A0%9C%EC%95%88%EC%84%9C%20%EB%B3%B4%EA%B8%B0-4F7593?style=flat-square" alt="제안서 보기" height="26"></a>&nbsp;<a href="02_borntowin-musinsa-proposal/motion_20s.mp4"><img src="https://img.shields.io/badge/20%EC%B4%88%20%EB%AA%A8%EC%85%98%20%EC%98%81%EC%83%81-151515?style=flat-square" alt="20초 모션 영상" height="26"></a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/03_zeroid-musinsa-proposal/proposal_v2.html"><img src="assets/card-zeroid.svg" width="100%" alt="제로이드 × 무신사 뷰티 입점 제안서"></a>
-      <p><a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/03_zeroid-musinsa-proposal/proposal_v2.html"><img src="https://img.shields.io/badge/%EC%A0%9C%EC%95%88%EC%84%9C%20%EB%B3%B4%EA%B8%B0-4F7593?style=flat-square" alt="제안서 보기" height="26"></a>&nbsp;<a href="03_zeroid-musinsa-proposal"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
+      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/03_zeroid-musinsa-proposal/proposal_v2.html"><img src="assets/card-zeroid.svg" width="100%" alt="제로이드 × 무신사 뷰티 입점 제안서"></a>
+      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/03_zeroid-musinsa-proposal/proposal_v2.html"><img src="https://img.shields.io/badge/%EC%A0%9C%EC%95%88%EC%84%9C%20%EB%B3%B4%EA%B8%B0-4F7593?style=flat-square" alt="제안서 보기" height="26"></a>&nbsp;<a href="03_zeroid-musinsa-proposal"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/06_ai-content-agent-team/index.html"><img src="assets/card-contentteam.svg" width="100%" alt="콘텐츠 에이전트 팀"></a>
-      <p><a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/06_ai-content-agent-team/index.html"><img src="https://img.shields.io/badge/%EC%8B%A4%ED%96%89%20%EA%B8%B0%EB%A1%9D%20%EC%9E%AC%EC%83%9D-151515?style=flat-square" alt="실행 기록 재생" height="26"></a>&nbsp;<a href="06_ai-content-agent-team"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
+      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/06_ai-content-agent-team/index.html"><img src="assets/card-contentteam.svg" width="100%" alt="콘텐츠 에이전트 팀"></a>
+      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/06_ai-content-agent-team/index.html"><img src="https://img.shields.io/badge/%EC%8B%A4%ED%96%89%20%EA%B8%B0%EB%A1%9D%20%EC%9E%AC%EC%83%9D-151515?style=flat-square" alt="실행 기록 재생" height="26"></a>&nbsp;<a href="06_ai-content-agent-team"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="assets/card-blog.svg" width="100%" alt="네이버 블로그 에이전트 팀"></a>
-      <p><a href="https://raw.githack.com/hys0870-creator/LLM-Academy/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="https://img.shields.io/badge/%EC%99%84%EC%84%B1%20%EA%B8%80%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="완성 글 보기" height="26"></a>&nbsp;<a href="04_blog-agent-team/사용법.md"><img src="https://img.shields.io/badge/%EC%82%AC%EC%9A%A9%EB%B2%95-151515?style=flat-square" alt="사용법" height="26"></a></p>
+      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="assets/card-blog.svg" width="100%" alt="네이버 블로그 에이전트 팀"></a>
+      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="https://img.shields.io/badge/%EC%99%84%EC%84%B1%20%EA%B8%80%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="완성 글 보기" height="26"></a>&nbsp;<a href="04_blog-agent-team/사용법.md"><img src="https://img.shields.io/badge/%EC%82%AC%EC%9A%A9%EB%B2%95-151515?style=flat-square" alt="사용법" height="26"></a></p>
     </td>
   </tr>
   <tr>

@@ -1,6 +1,6 @@
 # 반복 업무 자동화 에이전트
 
-[![DEMO](https://img.shields.io/badge/DEMO-%EB%B0%94%EB%A1%9C%20%EC%97%B4%EC%96%B4%20%EB%B3%B4%EA%B8%B0-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-Academy/main/07_work-automation-agent/demo.html)&nbsp;[![CODE](https://img.shields.io/badge/CODE-%EC%95%B1%20%EB%B3%B8%EC%B2%B4-555555?style=for-the-badge)](artifact/반복_업무_자동화_에이전트.html)&nbsp;[![설계도](https://img.shields.io/badge/%EC%84%A4%EA%B3%84%EB%8F%84-PDF%204%EC%AA%BD-7C1C22?style=for-the-badge)](설계도.pdf)&nbsp;[![시연 영상](https://img.shields.io/badge/%EC%8B%9C%EC%97%B0%20%EC%98%81%EC%83%81-1%EB%B6%84%2052%EC%B4%88-4F7593?style=for-the-badge)](시연영상.mp4)
+[![DEMO](https://img.shields.io/badge/DEMO-%EB%B0%94%EB%A1%9C%20%EC%97%B4%EC%96%B4%20%EB%B3%B4%EA%B8%B0-111111?style=for-the-badge)](https://raw.githack.com/hys0870-creator/LLM-01-p2/main/07_work-automation-agent/demo.html)&nbsp;[![CODE](https://img.shields.io/badge/CODE-%EC%95%B1%20%EB%B3%B8%EC%B2%B4-555555?style=for-the-badge)](artifact/반복_업무_자동화_에이전트.html)&nbsp;[![설계도](https://img.shields.io/badge/%EC%84%A4%EA%B3%84%EB%8F%84-PDF%204%EC%AA%BD-7C1C22?style=for-the-badge)](설계도.pdf)&nbsp;[![시연 영상](https://img.shields.io/badge/%EC%8B%9C%EC%97%B0%20%EC%98%81%EC%83%81-1%EB%B6%84%2052%EC%B4%88-4F7593?style=for-the-badge)](시연영상.mp4)
 
 > **포트폴리오용 실습 프로젝트입니다.** 화면에 나오는 거래처·담당자·품목·메일·미팅·금액은 모두 직접 만든 **가상 데이터**이며, 실제 회사·인물과 관계가 없습니다.
 

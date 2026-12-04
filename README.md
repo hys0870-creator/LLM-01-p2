@@ -36,22 +36,22 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/06_ai-content-agent-team/index.html"><img src="assets/card-contentteam.svg" width="100%" alt="콘텐츠 에이전트 팀"></a>
-      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/06_ai-content-agent-team/index.html"><img src="https://img.shields.io/badge/%EC%8B%A4%ED%96%89%20%EA%B8%B0%EB%A1%9D%20%EC%9E%AC%EC%83%9D-151515?style=flat-square" alt="실행 기록 재생" height="26"></a>&nbsp;<a href="06_ai-content-agent-team"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
+      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/09_ott-recommender/index.html"><img src="assets/card-ott.svg" width="100%" alt="OTT추천 에이전트 · 밥이식기전에"></a>
+      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/09_ott-recommender/index.html"><img src="https://img.shields.io/badge/%EC%95%B1%20%EC%97%B4%EC%96%B4%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="앱 열어 보기" height="26"></a>&nbsp;<a href="09_ott-recommender/사용자테스트"><img src="https://img.shields.io/badge/%EC%82%AC%EC%9A%A9%EC%9E%90%20%ED%85%8C%EC%8A%A4%ED%8A%B8-151515?style=flat-square" alt="사용자 테스트" height="26"></a>&nbsp;<a href="09_ott-recommender"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="assets/card-blog.svg" width="100%" alt="네이버 블로그 에이전트 팀"></a>
-      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="https://img.shields.io/badge/%EC%99%84%EC%84%B1%20%EA%B8%80%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="완성 글 보기" height="26"></a>&nbsp;<a href="04_blog-agent-team/사용법.md"><img src="https://img.shields.io/badge/%EC%82%AC%EC%9A%A9%EB%B2%95-151515?style=flat-square" alt="사용법" height="26"></a></p>
+      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/06_ai-content-agent-team/index.html"><img src="assets/card-contentteam.svg" width="100%" alt="콘텐츠 에이전트 팀"></a>
+      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/06_ai-content-agent-team/index.html"><img src="https://img.shields.io/badge/%EC%8B%A4%ED%96%89%20%EA%B8%B0%EB%A1%9D%20%EC%9E%AC%EC%83%9D-151515?style=flat-square" alt="실행 기록 재생" height="26"></a>&nbsp;<a href="06_ai-content-agent-team"><img src="https://img.shields.io/badge/%ED%8F%B4%EB%8D%94-151515?style=flat-square&logo=github&logoColor=white" alt="폴더" height="26"></a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="05_reels"><img src="assets/card-reels.svg" width="100%" alt="잡지식 릴스"></a>
-      <p><a href="05_reels/EP01_roman-concrete_draft.mp4"><img src="https://img.shields.io/badge/EP01%20%EC%98%81%EC%83%81-4F7593?style=flat-square" alt="EP01 영상" height="26"></a>&nbsp;<a href="05_reels/EP02_finger-wrinkles_draft.mp4"><img src="https://img.shields.io/badge/EP02%20%EC%98%81%EC%83%81-151515?style=flat-square" alt="EP02 영상" height="26"></a>&nbsp;<a href="05_reels/EP01_production-sheet.md"><img src="https://img.shields.io/badge/%EC%A0%9C%EC%9E%91%EC%8B%9C%ED%8A%B8-151515?style=flat-square" alt="제작시트" height="26"></a></p>
+      <a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="assets/card-blog.svg" width="100%" alt="네이버 블로그 에이전트 팀"></a>
+      <p><a href="https://raw.githack.com/hys0870-creator/LLM-01-p2/main/04_blog-agent-team/posts/uniqlo-3d-knit/final.html"><img src="https://img.shields.io/badge/%EC%99%84%EC%84%B1%20%EA%B8%80%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="완성 글 보기" height="26"></a>&nbsp;<a href="04_blog-agent-team/사용법.md"><img src="https://img.shields.io/badge/%EC%82%AC%EC%9A%A9%EB%B2%95-151515?style=flat-square" alt="사용법" height="26"></a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="08_sofa-pad-cardnews"><img src="assets/card-sofapad.svg" width="100%" alt="무드온룸 소파패드 카드뉴스"></a>
-      <p><a href="08_sofa-pad-cardnews"><img src="https://img.shields.io/badge/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A4%20%EB%B3%B4%EA%B8%B0-7C1C22?style=flat-square" alt="카드뉴스 보기" height="26"></a>&nbsp;<a href="08_sofa-pad-cardnews/카드뉴스_캔바용.pptx"><img src="https://img.shields.io/badge/%EC%BA%94%EB%B0%94%EC%9A%A9%20PPTX-151515?style=flat-square" alt="캔바용 PPTX" height="26"></a></p>
+      <a href="05_reels"><img src="assets/card-reels.svg" width="100%" alt="잡지식 릴스"></a>
+      <p><a href="05_reels/EP01_roman-concrete_draft.mp4"><img src="https://img.shields.io/badge/EP01%20%EC%98%81%EC%83%81-4F7593?style=flat-square" alt="EP01 영상" height="26"></a>&nbsp;<a href="05_reels/EP02_finger-wrinkles_draft.mp4"><img src="https://img.shields.io/badge/EP02%20%EC%98%81%EC%83%81-151515?style=flat-square" alt="EP02 영상" height="26"></a>&nbsp;<a href="05_reels/EP01_production-sheet.md"><img src="https://img.shields.io/badge/%EC%A0%9C%EC%9E%91%EC%8B%9C%ED%8A%B8-151515?style=flat-square" alt="제작시트" height="26"></a></p>
     </td>
   </tr>
 </table>
